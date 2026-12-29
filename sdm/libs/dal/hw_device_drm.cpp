@@ -1258,7 +1258,7 @@ DisplayError HWDeviceDRM::PowerOff(bool teardown, SyncPoints *sync_points) {
     pending_power_state_ = kPowerStateOff;
     return kErrorDeferred;
   }
-#ifdef SEC_FINGERPRINT_MASK
+#if defined(OPLUS_FINGERPRINT_MASK) || defined(SEC_FINGERPRINT_MASK)
   if (IsPrimaryDisplay()) {
     if (current_mask_state_) {
       current_mask_state_ = 0;
@@ -1454,7 +1454,7 @@ void HWDeviceDRM::SetupAtomic(Fence::ScopedRef &scoped_ref, HWLayersInfo *hw_lay
       mask_state |= OPLUS_OFP_PROPERTY_FINGERPRESS_LAYER;
     }
 
-    if (current_mask_state_ != mask_state) {
+    if (!validate && current_mask_state_ != mask_state) {
       current_mask_state_ = mask_state;
       drm_atomic_intf_->Perform(DRMOps::CONNECTOR_SET_FINGERPRINT_MASK, token_.conn_id, mask_state);
     }
