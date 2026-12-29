@@ -37,6 +37,7 @@
 #include <cutils/properties.h>
 #include <dlfcn.h>
 #include <thread>
+#include <mutex>
 #include <utils/debug.h>
 
 #include "cpuhint.h"
